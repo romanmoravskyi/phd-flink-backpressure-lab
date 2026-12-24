@@ -20,6 +20,9 @@ public class LocalFlink {
     public static StreamExecutionEnvironment createEnvironment(Parameters params) {
         Configuration config = new Configuration();
         config.setString("rest.bind-port", FIRST_WEB_UI_PORT + "-" + LAST_WEB_UI_PORT);
+        // The web UI answers only on this computer and accepts no uploaded programs.
+        config.setString("rest.bind-address", "localhost");
+        config.setString("web.submit.enable", "false");
         config.setString("metrics.fetcher.update-interval", "2000");
         // An error in an operator ends the job at once instead of restarting it again and again.
         config.setString("restart-strategy.type", "none");
